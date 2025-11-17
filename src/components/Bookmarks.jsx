@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react'
 const serverUrl = `http://localhost:3001`
 
 export default function Bookmarks({ category }) {
-  console.log(category)
   const [bookmarks, setBookmarks] = useState([])
   const [error, setError] = useState(null)
-
+  
   useEffect(() => {
+    if(!category) return
     fetch(`${serverUrl}/bookmarks/${category}`)
       .then(res => res.json())
       .then(data => setBookmarks(data))
