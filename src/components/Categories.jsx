@@ -1,10 +1,22 @@
-import { useQuery } from '@tanstack/react-query'
-import { getCategories } from '../api'
+import { useState, useEffect } from 'react'
 
 export default function Categories({ selected, onSelect }) {
-  const { data: categories, isLoading, error } = useQuery({ queryKey: ['categories'], queryFn: getCategories })
+  const [categories, setCategories] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  console.log(categories)
+  useEffect(() => {
+    fetch('http://localhost:3001/categories')
+      .then(res => res.json())
+      .then(data => {
+        setCategories(data.categories)
+        setIsLoading(false)
+      })
+      .catch(err => {
+        setError(err)
+        setIsLoading(false)
+      })
+  }, [])
 
   if (isLoading) return <aside className="sidebar">Loading categories…</aside>
   if (error) return <aside className="sidebar">Error loading categories</aside>

@@ -63,7 +63,7 @@
 }
 .sidebar ul { list-style: none; padding: 0; margin: 0; }
 .sidebar li { margin-bottom: 0.5rem; }
-.sidebar button { width: 100%; text-align: left; background: transparent; }
+.sidebar button { width: 100%; text-align: left; }
 .sidebar button.active { font-weight: 600; color: #0ea5e9; }
 .main-column { padding: 1rem; text-align: left; }
 .new-bookmark-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }

@@ -10,8 +10,8 @@ function App() {
   return (
     <>
       <header className="header">
-        <h1>React Query demo — Bookmarks</h1>
-        <p className="subtitle">Learning React Query through fetching, caching, and optimistic updates</p>
+        <h1>Bookmarks</h1>
+        <p className="subtitle">Demonstrating Fetching data in React</p>
       </header>
       <div className="app-grid">
         <Categories selected={category} onSelect={setCategory} />
