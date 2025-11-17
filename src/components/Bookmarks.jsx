@@ -1,16 +1,36 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react'
 const serverUrl = `http://localhost:3001`
 
 export default function Bookmarks({ category }) {
-  const [bookmarks, setBookmarks] = useState([])
+  const [bookmarks, setBookmarks] = useState()
   const [error, setError] = useState(null)
+  const [isLoading, setIsLoading] = useState(false)
   
   useEffect(() => {
+    let ignore = false;
+    setIsLoading(true)
     if(!category) return
     fetch(`${serverUrl}/bookmarks/${category}`)
-      .then(res => res.json())
-      .then(data => setBookmarks(data))
-      .catch(error => setError(error))
+      .then(res => {
+        if (!res.ok) { throw new Error(`Failed to load data`)}
+        return res.json()
+      })
+      .then(data => {
+        if(!ignore) {
+          setBookmarks(data)
+          setError(null);
+          setIsLoading(false)
+        }          
+      })
+      .catch(error => {
+        setError(error)
+        setIsLoading(false)
+      })
+
+      return () => {
+        ignore = true
+      }
   }, [category])
 
   if (!category) {
@@ -18,6 +38,9 @@ export default function Bookmarks({ category }) {
   }
   if (error) {
     return <main className="content">Error loading bookmarks.</main>
+  }
+  if (isLoading) {
+    return <main className="content">loading bookmarks...</main>
   }
 
   return (
