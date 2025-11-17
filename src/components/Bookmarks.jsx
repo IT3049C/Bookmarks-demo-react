@@ -1,37 +1,20 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-import { useState, useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
 const serverUrl = `http://localhost:3001`
 
-export default function Bookmarks({ category }) {
-  const [bookmarks, setBookmarks] = useState()
-  const [error, setError] = useState(null)
-  const [isLoading, setIsLoading] = useState(false)
-  
-  useEffect(() => {
-    let ignore = false;
-    setIsLoading(true)
-    if(!category) return
-    fetch(`${serverUrl}/bookmarks/${category}`)
+const useGetCategoryBookmarks = (category) => {
+  return useQuery({
+    queryKey: [`bookmarks`, category],
+    queryFn: () => fetch(`${serverUrl}/bookmarks/${category}`)
       .then(res => {
         if (!res.ok) { throw new Error(`Failed to load data`)}
         return res.json()
-      })
-      .then(data => {
-        if(!ignore) {
-          setBookmarks(data)
-          setError(null);
-          setIsLoading(false)
-        }          
-      })
-      .catch(error => {
-        setError(error)
-        setIsLoading(false)
-      })
+      }),
+    enabled: Boolean(category)
+  })
+} 
 
-      return () => {
-        ignore = true
-      }
-  }, [category])
+export default function Bookmarks({ category }) {
+  const {data: bookmarks, isLoading, error} = useGetCategoryBookmarks(category)
 
   if (!category) {
     return <main className="content">Select a category.</main>
